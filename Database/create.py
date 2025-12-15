@@ -9,7 +9,7 @@ async def create_table():
         service_name TEXT,
         user_id UUID,
         source VARCHAR(100),
-        target VARCHAR(100),
+        file VARCHAR(100),
         request_date DATE NOT NULL,
         request_time TIME NOT NULL
     );

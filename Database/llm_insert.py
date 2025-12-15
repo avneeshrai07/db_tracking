@@ -7,11 +7,11 @@ import traceback
 
 
 
-async def test_llm_insertions(
+async def llm_insertions(
     service_name,
     model_name,
     source,
-    target,
+    file,
     user_id,
     prompt
 ):
@@ -33,7 +33,7 @@ async def test_llm_insertions(
                         """
                         INSERT INTO requests (
                             request_id, service_name, user_id,
-                            source, target, request_date, request_time
+                            source, file, request_date, request_time
                         )
                         VALUES ($1, $2, $3, $4, $5, $6, $7)
                         """,
@@ -41,7 +41,7 @@ async def test_llm_insertions(
                         service_name,
                         user_id,
                         source,
-                        target,
+                        file,
                         req_date,
                         req_time
                     )

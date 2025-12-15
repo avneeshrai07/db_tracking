@@ -7,12 +7,12 @@ import traceback
 
 
 
-async def test_api_insertions(
+async def api_insertions(
     service_name,
     http_method,
     endpoint_path,
     source,
-    target,
+    file,
     user_id,
     payload
 ):
@@ -34,7 +34,7 @@ async def test_api_insertions(
                         """
                         INSERT INTO requests (
                             request_id, service_name, user_id,
-                            source, target, request_date, request_time
+                            source, file, request_date, request_time
                         )
                         VALUES ($1, $2, $3, $4, $5, $6, $7)
                         """,
@@ -42,7 +42,7 @@ async def test_api_insertions(
                         service_name,
                         user_id,
                         source,
-                        target,
+                        file,
                         req_date,
                         req_time
                     )
